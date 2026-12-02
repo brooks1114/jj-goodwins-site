@@ -1,10 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import DoorDashPopup from "./DoorDashPopup.js";
+import DoorDashPopup from "./DoorDashPopup";
 
 export default function Home() {
-    console.log("Home component rendered");
     return (
         <div className="bg-white text-gray-800 font-serif">
             <Helmet>
@@ -19,7 +18,7 @@ export default function Home() {
             {/* Hero Section */}
             <div className="bg-black">
                 <img
-                    src={`${process.env.PUBLIC_URL}/assets/porch.jpg`}
+                    src={`/assets/porch.jpg`}
                     alt="JJ Goodwins Exterior"
                     width="1200"
                     height="400"
@@ -50,7 +49,7 @@ export default function Home() {
                             Our Hours
                         </h3>
                         <img
-                            src={`${process.env.PUBLIC_URL}/assets/winter-hours.jpg`}
+                            src={`/assets/winter-hours.jpg`}
                             alt="JJ Goodwins Winter Hours: Monday closed; Tuesday to Thursday 4 PM to 10 PM; Friday 4 PM to 11 PM; Saturday 11:30 AM to 11 PM; Sunday 11:30 AM to 9 PM"
                             className="w-full h-auto object-contain rounded-lg"
                         />

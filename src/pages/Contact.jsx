@@ -1,38 +1,43 @@
 import React from "react";
-import { Link } from "react-router-dom"; // Added for CTA Link
-import { Helmet } from "react-helmet-async";
 import { FaFacebook, FaInstagram } from "react-icons/fa";
+import { Helmet } from "react-helmet-async";
 
-export default function About() {
+export default function Contact() {
     return (
         <div className="pt-4 sm:pt-6 pb-8 px-4 sm:px-8 max-w-4xl mx-auto bg-gray-100 min-h-screen font-serif">
             <Helmet>
-                <title>JJ Goodwins | About Us - Restaurant & Sports Pub in Center Barnstead, NH</title>
+                <title>JJ Goodwins | Contact - Center Barnstead, NH</title>
                 <meta
                     name="description"
-                    content="Learn about JJ Goodwins, a family-friendly restaurant and sports pub in Center Barnstead, NH, revitalized in 2025 with a new bar, outdoor patio, live music, and more."
+                    content="Contact JJ Goodwins in Center Barnstead, NH, for inquiries about our family-friendly restaurant and sports pub, featuring delicious food, craft beers, and live music."
                 />
             </Helmet>
 
-            {/* About Section */}
-            <section className="py-12 px-4 text-center" aria-labelledby="about-heading">
-                <h2 id="about-heading" className="text-3xl sm:text-4xl font-bold mb-6 text-gray-800">
-                    About JJ Goodwins
+            {/* Contact Section */}
+            <section className="py-12 px-4 text-center" aria-labelledby="contact-heading">
+                <h2 id="contact-heading" className="text-3xl sm:text-4xl font-bold mb-6 text-gray-800">
+                    Contact Us
                 </h2>
-                <p className="text-base sm:text-lg max-w-3xl mx-auto text-justify leading-relaxed text-gray-700">
-                    JJ Goodwins, a beloved cornerstone of Center Barnstead, NH, was proudly revitalized in the summer of 2025 under new ownership, bringing back its iconic name and vibrant spirit. Housed in a charming two-story building at 769 Suncook Valley Rd, our family-friendly restaurant and sports pub offers something for everyone. Upstairs, enjoy our newly renovated bar and spacious indoor seating, perfect for large parties, or step out to the outdoor patio for a relaxing dining experience. Test your skills at our dartboards or gather with friends in a welcoming atmosphere. Downstairs, our traditional pub-style bar sets the stage for lively evenings with live music, a jukebox loaded with your favorite hits, pool tables, and complimentary popcorn to keep the good times rolling.
-                    <br />
-                    <br />
-                    At JJ Goodwins, we’re committed to keeping things fresh and exciting. Our bartenders craft unique specialty drinks weekly, and our Tuesday-through-Friday happy hour is the perfect way to unwind. Explore our weekly specials for delicious deals, and catch every big game with our sports packages, including NFL football and more. Whether you’re here for a family meal, a night out with friends, or to cheer on your team, JJ Goodwins is your go-to spot for great food, cold drinks, and unforgettable moments. Come visit us and experience the warmth and energy of our reimagined pub!
+                <p className="text-base sm:text-lg max-w-3xl mx-auto text-justify leading-relaxed text-gray-700 mb-8">
+                    Get in touch with JJ Goodwins! Whether you have questions about our menu, events, or reservations, we’re here to help. Reach out or visit us at 769 Suncook Valley Rd, Center Barnstead, NH, and experience our welcoming atmosphere!
                 </p>
-                <div className="text-center mt-6">
-                    <Link
-                        to="/menu"
-                        className="inline-block px-6 py-3 bg-primary text-black font-bold rounded hover:bg-yellow-400 transition"
-                        aria-label="View our menu"
-                    >
-                        Explore Our Menu
-                    </Link>
+                <div className="mb-8 flex justify-center">
+                    <div className="bg-yellow-300 p-4 sm:p-6 rounded-lg shadow-lg w-full max-w-md">
+                        <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-center text-gray-800">
+                            Contact Information
+                        </h3>
+                        <p className="text-base sm:text-lg text-gray-800 mb-2">
+                            📍 769 Suncook Valley Rd, Center Barnstead, NH 03225
+                        </p>
+                        <p className="text-base sm:text-lg text-gray-800 mb-4">
+                            📞 <a href="tel:+16032690059" className="text-blue-500 hover:text-blue-700 underline">
+                                (603) 269-0059
+                            </a>
+                        </p>
+                        <p className="text-sm sm:text-base text-gray-600 mt-4 text-center">
+                            Please note that contact information and hours are subject to change. We strive to keep our information as accurate and up-to-date as possible. If you notice any discrepancies, kindly inform our staff, and we will promptly address any necessary updates to ensure accuracy.
+                        </p>
+                    </div>
                 </div>
             </section>
 
@@ -47,7 +52,7 @@ export default function About() {
                             Hours of Operation
                         </h3>
                         <img
-                            src={`${process.env.PUBLIC_URL}/assets/winter-hours.jpg`}
+                            src={`/assets/winter-hours.jpg`}
                             alt="JJ Goodwins Winter Hours: Monday closed; Tuesday to Thursday 4 PM to 10 PM; Friday 4 PM to 11 PM; Saturday 11:30 AM to 11 PM; Sunday 11:30 AM to 9 PM"
                             className="w-full h-auto object-contain rounded-lg"
                         />
@@ -115,7 +120,7 @@ export default function About() {
                 <div className="relative w-full h-0 pb-[56.25%] sm:pb-[40%] rounded shadow overflow-hidden">
                     <iframe
                         title="JJ Goodwins Location"
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2929.7584125898537!2d-71.2841777235556!3d43.39174747111768!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89e22e7f2a9e0bb3%3A0x80b3431825d4eaca!2s769%20Suncook%20Valley%20Rd%2C%20Center%20Barnstead%2C%20NH%2003225!5e0!3m2!1sen!2sus!4v1721419853207!5m2!1sen!2sus"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2929.7584125898537!2d-71.2841777235556!3d43.39174747111768!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89e22e7f2a9e0bb3%3A0x80b3431825d4eaca!2s769%20Suncook%20Valley%20Rd%2C%20Center%20Barnstead%2C%20NH%2003225!5e0!3m2!1sen!2us!4v1721419853207!5m2!1sen!2sus"
                         className="absolute top-0 left-0 w-full h-full"
                         allowFullScreen=""
                         loading="lazy"

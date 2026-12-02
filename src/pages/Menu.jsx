@@ -1,24 +1,16 @@
-import React, { useEffect, useMemo } from "react";
+import React from "react";
 import { FaFacebook, FaInstagram } from "react-icons/fa";
 import { Helmet } from "react-helmet-async";
 
 const menuImages = [
-    `${process.env.PUBLIC_URL}/assets/menu-1.jpg`,
-    `${process.env.PUBLIC_URL}/assets/menu-2.jpg`,
-    `${process.env.PUBLIC_URL}/assets/menu-3.jpg`,
-    `${process.env.PUBLIC_URL}/assets/menu-4.jpg`,
+    `/assets/menu-1.jpg`,
+    `/assets/menu-2.jpg`,
+    `/assets/menu-3.jpg`,
+    `/assets/menu-4.jpg`,
 ];
 
 export default function Menu() {
-    const images = useMemo(() => menuImages, []);
-
-    useEffect(() => {
-        images.forEach((src) => {
-            const img = new Image();
-            img.src = src;
-            console.log("Preloading image:", src);
-        });
-    }, [images]);
+    const images = menuImages;
 
     return (
         <div className="pt-4 sm:pt-6 pb-8 px-4 sm:px-8 max-w-5xl mx-auto bg-gray-100 min-h-screen font-serif">
@@ -56,7 +48,6 @@ export default function Menu() {
                                         width="800"
                                         height="1100"
                                         className="w-full h-auto object-contain rounded-lg shadow-lg"
-                                        onError={() => console.error(`Failed to load image: ${img}`)}
                                     />
                                 ))}
                             </div>
@@ -131,7 +122,7 @@ export default function Menu() {
                             Hours of Operation
                         </h3>
                         <img
-                            src={`${process.env.PUBLIC_URL}/assets/winter-hours.jpg`}
+                            src={`/assets/winter-hours.jpg`}
                             alt="JJ Goodwins Winter Hours: Monday closed; Tuesday to Thursday 4 PM to 10 PM; Friday 4 PM to 11 PM; Saturday 11:30 AM to 11 PM; Sunday 11:30 AM to 9 PM"
                             className="w-full h-auto object-contain rounded-lg"
                         />

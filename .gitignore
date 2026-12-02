@@ -20,3 +20,5 @@ dist/
 *.log
 .vscode/
 .idea/
+# Temporary files made while building
+.ssr/
