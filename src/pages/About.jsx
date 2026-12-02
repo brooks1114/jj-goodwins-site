@@ -10,7 +10,7 @@ export default function About() {
                 <title>JJ Goodwins | About Us - Restaurant & Sports Pub in Center Barnstead, NH</title>
                 <meta
                     name="description"
-                    content="Learn about JJ Goodwins, a family-friendly restaurant and sports pub in Center Barnstead, NH, revitalized in 2025 with a new bar, outdoor patio, live music, and more."
+                    content="Learn about JJ Goodwins, a family-friendly restaurant and sports pub in Center Barnstead, NH since 1995, with two bars, an outdoor patio, live music, and more."
                 />
             </Helmet>
 
@@ -20,10 +20,10 @@ export default function About() {
                     About JJ Goodwins
                 </h2>
                 <p className="text-base sm:text-lg max-w-3xl mx-auto text-justify leading-relaxed text-gray-700">
-                    JJ Goodwins, a beloved cornerstone of Center Barnstead, NH, was proudly revitalized in the summer of 2025 under new ownership, bringing back its iconic name and vibrant spirit. Housed in a charming two-story building at 769 Suncook Valley Rd, our family-friendly restaurant and sports pub offers something for everyone. Upstairs, enjoy our newly renovated bar and spacious indoor seating, perfect for large parties, or step out to the outdoor patio for a relaxing dining experience. Test your skills at our dartboards or gather with friends in a welcoming atmosphere. Downstairs, our traditional pub-style bar sets the stage for lively evenings with live music, a jukebox loaded with your favorite hits, pool tables, and complimentary popcorn to keep the good times rolling.
+                    JJ Goodwins has been a beloved cornerstone of Center Barnstead, NH since 1995. Housed in a charming two-story building at 769 Suncook Valley Rd, our family-friendly restaurant and sports pub offers something for everyone. Upstairs, enjoy our newly renovated bar and spacious indoor seating, perfect for large parties, or step out to the outdoor patio for a relaxing dining experience. Test your skills at our dartboards or gather with friends in a welcoming atmosphere. Downstairs, our traditional pub-style bar sets the stage for lively evenings with live music, a jukebox loaded with your favorite hits, pool tables, and complimentary popcorn to keep the good times rolling.
                     <br />
                     <br />
-                    At JJ Goodwins, we’re committed to keeping things fresh and exciting. Our bartenders craft unique specialty drinks weekly, and our Tuesday-through-Friday happy hour is the perfect way to unwind. Explore our weekly specials for delicious deals, and catch every big game with our sports packages, including NFL football and more. Whether you’re here for a family meal, a night out with friends, or to cheer on your team, JJ Goodwins is your go-to spot for great food, cold drinks, and unforgettable moments. Come visit us and experience the warmth and energy of our reimagined pub!
+                    At JJ Goodwins, we’re committed to keeping things fresh and exciting. Our bartenders craft unique specialty drinks weekly, and our Tuesday-through-Friday happy hour is the perfect way to unwind. Explore our weekly specials for delicious deals, and catch every big game with our sports packages, including NFL football and more. Whether you’re here for a family meal, a night out with friends, or to cheer on your team, JJ Goodwins is your go-to spot for great food, cold drinks, and unforgettable moments. Come visit us and experience the warmth and energy of our pub!
                 </p>
                 <div className="text-center mt-6">
                     <Link
