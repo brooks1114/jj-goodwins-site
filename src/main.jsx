@@ -3,6 +3,8 @@ import React from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
+import "@fontsource-variable/oswald";
+import "@fontsource-variable/inter";
 import "./index.css";
 import App, { routerFuture } from "./App";
 

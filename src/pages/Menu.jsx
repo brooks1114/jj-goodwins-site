@@ -1,134 +1,148 @@
 import React from "react";
-import { FaFacebook, FaInstagram } from "react-icons/fa";
-import { Helmet } from "react-helmet-async";
+import Seo from "../components/Seo";
+import PageHeader from "../components/PageHeader";
+import { site, weeklySpecials, happyHour } from "../data/site";
+import { menuSections, rawNotice, menuDisclaimer, printedMenuImages } from "../data/menu";
+import { menuSchema } from "../lib/schema";
 
-const menuImages = [
-    `/assets/menu-1.jpg`,
-    `/assets/menu-2.jpg`,
-    `/assets/menu-3.jpg`,
-    `/assets/menu-4.jpg`,
-];
+function MenuSection({ section }) {
+    return (
+        <section id={section.id} aria-labelledby={`${section.id}-heading`} className="mb-10 break-inside-avoid-column">
+            <h2 id={`${section.id}-heading`} className="border-b-2 border-gold pb-2 text-2xl font-semibold text-brick">
+                {section.title}
+            </h2>
+            {section.intro ? <p className="mt-3 text-ink/70">{section.intro}</p> : null}
+
+            {section.items.length > 0 ? (
+                <ul className="mt-2 divide-y divide-ink/10">
+                    {section.items.map((item) => (
+                        <li key={item.name} className="py-3">
+                            <div className="flex items-baseline justify-between gap-4">
+                                <h3 className="font-sans text-lg font-semibold normal-case tracking-normal">
+                                    {item.name}
+                                    {item.raw ? <span aria-label="see notice below">*</span> : null}
+                                </h3>
+                                {item.price != null ? (
+                                    <span className="shrink-0 font-display text-lg tracking-wide">${item.price}</span>
+                                ) : null}
+                            </div>
+                            {item.description ? <p className="mt-0.5 text-ink/70">{item.description}</p> : null}
+                        </li>
+                    ))}
+                </ul>
+            ) : null}
+
+            {section.notes ? (
+                <dl className="mt-4 space-y-3 rounded-lg bg-cream p-4">
+                    {section.notes.map((note) => (
+                        <div key={note.label}>
+                            <dt className="font-semibold">{note.label}</dt>
+                            <dd className="text-ink/75">{note.text}</dd>
+                        </div>
+                    ))}
+                </dl>
+            ) : null}
+        </section>
+    );
+}
 
 export default function Menu() {
-    const images = menuImages;
-
     return (
-        <div className="pt-4 sm:pt-6 pb-8 px-4 sm:px-8 max-w-5xl mx-auto bg-gray-100 min-h-screen font-serif">
-            <Helmet>
-                <title>JJ Goodwins | Menu - Center Barnstead, NH</title>
-                <meta
-                    name="description"
-                    content="Explore the menu at JJ Goodwins, featuring delicious pub fare, craft beers, and specialty cocktails in Center Barnstead, NH."
-                />
-            </Helmet>
+        <>
+            <Seo
+                title="Menu | JJ Goodwin's Restaurant & Sports Pub, Center Barnstead NH"
+                description="See the full JJ Goodwin's menu with prices: wings, appetizers, 8 oz burgers, steak tips, fish & chips, pizza, kids meals and desserts, plus weekly specials and happy hour."
+                path="/menu"
+                jsonLd={menuSchema()}
+            />
 
-            {/* Menu Section */}
-            <section className="py-12 px-4 text-center" aria-labelledby="menu-heading">
-                <h2 id="menu-heading" className="text-3xl sm:text-4xl font-bold mb-6 text-gray-800">
-                    Our Menu
-                </h2>
-                <p className="text-base sm:text-lg max-w-3xl mx-auto text-justify leading-relaxed text-gray-700 mb-8">
-                    Discover the delicious offerings at JJ Goodwins! From hearty pub classics to refreshing specialty cocktails, our menu has something for everyone. View our full menu below, and visit us at 769 Suncook Valley Rd, Center Barnstead, NH, to enjoy a meal in our family-friendly restaurant and sports pub!
-                </p>
-                <div className="mb-8 flex justify-center">
-                    <div className="bg-yellow-300 p-4 sm:p-6 rounded-lg shadow-lg w-full max-w-4xl">
-                        <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-center text-gray-800">
-                            Menu Details
-                        </h3>
-                        {images.length === 0 ? (
-                            <p className="text-center text-gray-500">No menu images available.</p>
-                        ) : (
-                            <div className="space-y-4">
-                                {images.map((img, idx) => (
-                                    <img
-                                        key={idx}
-                                        src={img}
-                                        alt={`Menu page ${idx + 1}`}
-                                        loading="lazy"
-                                        width="800"
-                                        height="1100"
-                                        className="w-full h-auto object-contain rounded-lg shadow-lg"
-                                    />
-                                ))}
+            <PageHeader eyebrow="Eat & drink" title="Our Menu">
+                <p>Pub favorites made to order. Dine in, or get it delivered with DoorDash.</p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                    <a href={site.links.doordash} target="_blank" rel="noopener noreferrer" className="btn-gold">
+                        Order Online
+                    </a>
+                    <a href={site.phone.href} className="btn-outline">
+                        Call {site.phone.display}
+                    </a>
+                </div>
+            </PageHeader>
+
+            {/* Jump links */}
+            <nav aria-label="Menu sections" className="sticky top-[73px] z-30 border-b border-ink/10 bg-cream/95 backdrop-blur sm:top-[81px]">
+                <div className="wrap flex gap-2 overflow-x-auto py-3">
+                    {menuSections.map((section) => (
+                        <a
+                            key={section.id}
+                            href={`#${section.id}`}
+                            className="shrink-0 rounded-full border border-ink/20 bg-paper px-4 py-1.5 font-display text-sm uppercase tracking-wider hover:border-ink hover:bg-ink hover:text-cream"
+                        >
+                            {section.title}
+                        </a>
+                    ))}
+                    <a
+                        href="#specials"
+                        className="shrink-0 rounded-full border border-gold-dark bg-gold/20 px-4 py-1.5 font-display text-sm uppercase tracking-wider hover:bg-gold"
+                    >
+                        Specials
+                    </a>
+                </div>
+            </nav>
+
+            <div className="wrap py-12">
+                <div className="rounded-2xl border border-ink/10 bg-paper p-6 shadow-sm sm:p-10">
+                    <div className="gap-12 lg:columns-2">
+                        {menuSections.map((section) => (
+                            <MenuSection key={section.id} section={section} />
+                        ))}
+                    </div>
+
+                    <p className="mt-10 border-t border-ink/10 pt-6 text-sm leading-relaxed text-ink/70">{rawNotice}</p>
+                    <p className="mt-2 text-sm text-ink/70">{menuDisclaimer}</p>
+                </div>
+
+                {/* Specials */}
+                <section id="specials" aria-labelledby="specials-heading" className="on-dark mt-10 rounded-2xl bg-ink p-6 text-cream sm:p-10">
+                    <h2 id="specials-heading" className="text-2xl font-semibold text-gold">
+                        Weekly Specials & Happy Hour
+                    </h2>
+                    <dl className="mt-5 grid gap-x-10 gap-y-4 sm:grid-cols-2">
+                        {weeklySpecials.map((special) => (
+                            <div key={special.when} className="border-b border-line pb-3">
+                                <dt className="font-display uppercase tracking-wider text-gold-light">{special.when}</dt>
+                                <dd className="text-lg">{special.items.join(" · ")}</dd>
                             </div>
-                        )}
-                        <p className="text-sm sm:text-base text-gray-600 mt-4 text-center">
-                            Please note that menu items and prices are subject to change. We strive to keep our information as accurate and up-to-date as possible. If you notice any discrepancies, kindly inform your server, and we will promptly address any necessary updates to ensure accuracy.
-                        </p>
-                    </div>
-                </div>
-            </section>
-
-            {/* Social Media CTA */}
-            <section className="py-12 px-6 text-center" aria-labelledby="social-heading">
-                <h2 id="social-heading" className="text-3xl font-bold mb-4 text-gray-800">
-                    Connect With Us
-                </h2>
-                <div className="flex justify-center">
-                    <div className="bg-yellow-300 p-4 sm:p-6 rounded-lg shadow-lg flex flex-col items-center w-full max-w-md">
-                        <div className="flex space-x-4 mb-4">
-                            <a
-                                href="https://www.facebook.com/share/1G1XtjX3dF/?mibextid=wwXlfr"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-r from-blue-500 to-blue-700 text-white hover:from-blue-600 hover:to-blue-800 hover:scale-110 transition-all duration-300 shadow-md"
-                                aria-label="Visit JJ Goodwins on Facebook"
-                            >
-                                <FaFacebook className="w-8 h-8" />
-                            </a>
-                            <a
-                                href="https://www.instagram.com/jjgoodwinsrestaurant"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 text-white hover:from-pink-600 hover:to-purple-700 hover:scale-110 transition-all duration-300 shadow-md"
-                                aria-label="Visit JJ Goodwins on Instagram"
-                            >
-                                <FaInstagram className="w-8 h-8" />
-                            </a>
+                        ))}
+                        <div className="border-b border-line pb-3">
+                            <dt className="font-display uppercase tracking-wider text-gold-light">
+                                Happy Hour · {happyHour.days} · {happyHour.time}
+                            </dt>
+                            <dd className="text-lg">{happyHour.deals.join(" · ")}</dd>
                         </div>
-                        <p className="text-base sm:text-lg text-gray-800 text-center font-medium">
-                            Stay in the loop with JJ Goodwins! Follow our{" "}
-                            <a
-                                href="https://www.facebook.com/share/1G1XtjX3dF/?mibextid=wwXlfr"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-blue-500 hover:text-blue-700 underline"
-                            >
-                                Facebook
-                            </a>{" "}
-                            and{" "}
-                            <a
-                                href="https://www.instagram.com/jjgoodwinsrestaurant"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-pink-500 hover:text-pink-700 underline"
-                            >
-                                Instagram
-                            </a>{" "}
-                            pages for the latest menu updates, daily specials, and events!
-                        </p>
-                    </div>
-                </div>
-            </section>
+                    </dl>
+                    <p className="mt-4 text-sm text-cream/60">Closed Mondays. Specials subject to availability.</p>
+                </section>
 
-            {/* Hours Section */}
-            <section className="py-12 px-6 text-center" aria-labelledby="hours-heading">
-                <h2 id="hours-heading" className="text-3xl font-bold mb-4 text-gray-800">
-                    Our Hours
-                </h2>
-                <div className="mb-8 flex justify-center">
-                    <div className="bg-yellow-300 p-4 sm:p-6 rounded-lg shadow-lg w-full max-w-md">
-                        <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-center text-gray-800">
-                            Hours of Operation
-                        </h3>
-                        <img
-                            src={`/assets/winter-hours.jpg`}
-                            alt="JJ Goodwins Winter Hours: Monday closed; Tuesday to Thursday 4 PM to 10 PM; Friday 4 PM to 11 PM; Saturday 11:30 AM to 11 PM; Sunday 11:30 AM to 9 PM"
-                            className="w-full h-auto object-contain rounded-lg"
-                        />
+                {/* Printed menu */}
+                <details className="mt-10 rounded-2xl border border-ink/10 bg-paper p-6">
+                    <summary className="cursor-pointer font-display text-lg uppercase tracking-wider">
+                        See the printed menu
+                    </summary>
+                    <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                        {printedMenuImages.map((image) => (
+                            <img
+                                key={image.src}
+                                src={image.src}
+                                alt={image.alt}
+                                loading="lazy"
+                                width="540"
+                                height="700"
+                                className="h-auto w-full rounded-lg border border-ink/10"
+                            />
+                        ))}
                     </div>
-                </div>
-            </section>
-        </div>
+                </details>
+            </div>
+        </>
     );
 }

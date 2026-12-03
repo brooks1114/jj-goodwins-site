@@ -1,90 +1,76 @@
 import React from "react";
-import { Helmet } from "react-helmet-async";
+import { FaDownload } from "react-icons/fa";
+import Seo from "../components/Seo";
+import PageHeader from "../components/PageHeader";
+import { site } from "../data/site";
 
 export default function EmploymentApplication() {
     return (
-        <div className="pt-4 sm:pt-6 pb-8 px-4 sm:px-8 max-w-5xl mx-auto bg-gray-100 min-h-screen font-serif">
-            <Helmet>
-                <title>JJ Goodwins | Employment Application - Center Barnstead, NH</title>
-                <meta
-                    name="description"
-                    content="Apply to join the JJ Goodwins team in Center Barnstead, NH. Download our employment application, fill it out, and bring it into the restaurant."
-                />
-            </Helmet>
+        <>
+            <Seo
+                title="Jobs & Employment Application | JJ Goodwin's, Center Barnstead NH"
+                description="Join the team at JJ Goodwin's Restaurant & Sports Pub in Center Barnstead, NH. Download the employment application, fill it out, and bring it in."
+                path="/employment-application"
+            />
 
-            {/* Intro Section */}
-            <section className="py-8 px-4 text-center" aria-labelledby="employment-heading">
-                <h2
-                    id="employment-heading"
-                    className="text-3xl sm:text-4xl font-bold mb-6 text-gray-800"
-                >
-                    Employment Application
-                </h2>
-                <p className="text-base sm:text-lg max-w-3xl mx-auto text-justify leading-relaxed text-gray-700 mb-6">
-                    We’re always happy to meet friendly, reliable people who would like to join the
-                    JJ Goodwins team. Please download and print the application below, fill it out as
-                    completely as possible, and bring it into the restaurant during normal business
-                    hours. If you have a resume, feel free to bring that along too. We appreciate
-                    your interest and look forward to meeting you!
-                </p>
+            <PageHeader eyebrow="Join the team" title="Work at JJ Goodwin's">
+                <p>We're always happy to meet friendly, reliable people who'd like to join us.</p>
+            </PageHeader>
 
-                {/* Download Button */}
-                <div className="mb-10 flex justify-center">
-                    <a
-                        href={`/assets/application.pdf`}
-                        download
-                        className="inline-flex items-center px-8 py-3 rounded-lg bg-yellow-300 text-black font-semibold text-lg shadow-lg hover:bg-yellow-400 hover:shadow-xl transition-all"
-                    >
-                        Download Application (PDF)
-                    </a>
-                </div>
-            </section>
+            <div className="wrap py-14">
+                <div className="grid gap-10 lg:grid-cols-5">
+                    <div className="lg:col-span-2">
+                        <h2 className="heading">How to Apply</h2>
+                        <ol className="mt-5 space-y-4 text-lg text-ink/85">
+                            <li className="flex gap-4">
+                                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink font-display text-cream">1</span>
+                                Download and print the application.
+                            </li>
+                            <li className="flex gap-4">
+                                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink font-display text-cream">2</span>
+                                Fill it out as completely as you can.
+                            </li>
+                            <li className="flex gap-4">
+                                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink font-display text-cream">3</span>
+                                <span>
+                                    Bring it in during business hours, at {site.address.street}. Have a resume? Bring
+                                    that along too.
+                                </span>
+                            </li>
+                        </ol>
+                        <a href="/assets/application.pdf" download className="btn-gold mt-8">
+                            <FaDownload aria-hidden="true" className="h-4 w-4" /> Download Application (PDF)
+                        </a>
+                        <p className="mt-6 text-ink/70">
+                            Prints best on standard letter-size paper (8.5" x 11"). Questions about current openings?
+                            Call{" "}
+                            <a href={site.phone.href} className="text-link">
+                                {site.phone.display}
+                            </a>{" "}
+                            or stop by.
+                        </p>
+                    </div>
 
-            {/* Application Images */}
-            <section className="py-6 px-4" aria-labelledby="application-pages-heading">
-                <h3
-                    id="application-pages-heading"
-                    className="text-2xl sm:text-3xl font-semibold mb-6 text-center text-gray-800"
-                >
-                    Application Pages
-                </h3>
-
-                <div className="bg-white p-4 sm:p-6 rounded-lg shadow-lg space-y-8">
-                    <div>
-                        <h4 className="text-xl font-semibold mb-3 text-gray-800 text-center">
-                            Front Page
-                        </h4>
+                    <div className="grid gap-5 sm:grid-cols-2 lg:col-span-3">
                         <img
-                            src={`/assets/application-front.jpg`}
-                            alt="JJ Goodwins Employment Application - Front Page"
+                            src="/assets/application-front.jpg"
+                            alt="JJ Goodwin's employment application, front page"
                             loading="lazy"
                             width="800"
                             height="1100"
-                            className="w-full h-auto object-contain rounded-lg shadow-md"
+                            className="h-auto w-full rounded-lg border border-ink/10 shadow-sm"
                         />
-                    </div>
-
-                    <div>
-                        <h4 className="text-xl font-semibold mb-3 text-gray-800 text-center">
-                            Back Page
-                        </h4>
                         <img
-                            src={`/assets/application-back.jpg`}
-                            alt="JJ Goodwins Employment Application - Back Page"
+                            src="/assets/application-back.jpg"
+                            alt="JJ Goodwin's employment application, back page"
                             loading="lazy"
                             width="800"
                             height="1100"
-                            className="w-full h-auto object-contain rounded-lg shadow-md"
+                            className="h-auto w-full rounded-lg border border-ink/10 shadow-sm"
                         />
                     </div>
-
-                    <p className="text-sm sm:text-base text-gray-600 mt-2 text-center">
-                        For the best results, we recommend printing the application on standard
-                        letter-sized paper (8.5&quot; x 11&quot;). If you have any questions about
-                        the application or current openings, please give us a call or stop by.
-                    </p>
                 </div>
-            </section>
-        </div>
+            </div>
+        </>
     );
 }

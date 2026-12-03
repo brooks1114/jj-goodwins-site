@@ -1,3 +1,78 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        /* Keeps headings clear of the sticky header when jumping to a section. */
+        scroll-padding-top: 9rem;
+    }
+
+    body {
+        @apply bg-cream font-sans text-ink antialiased;
+    }
+
+    h1,
+    h2,
+    h3 {
+        @apply font-display uppercase tracking-wide;
+    }
+
+    :focus-visible {
+        @apply outline outline-2 outline-offset-2 outline-gold;
+    }
+}
+
+@layer components {
+    /* Page-width wrapper */
+    .wrap {
+        @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    }
+
+    /* Small gold label above a heading */
+    .eyebrow {
+        @apply font-display text-sm uppercase tracking-[0.25em] text-gold-dark;
+    }
+
+    .on-dark .eyebrow {
+        @apply text-gold;
+    }
+
+    .heading {
+        @apply text-3xl font-semibold leading-tight sm:text-4xl;
+    }
+
+    /* Buttons */
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 font-display text-base uppercase tracking-wider transition;
+    }
+
+    .btn-gold {
+        @apply btn bg-gold text-ink hover:bg-gold-light;
+    }
+
+    .btn-dark {
+        @apply btn bg-ink text-cream hover:bg-pine;
+    }
+
+    .btn-outline {
+        @apply btn border border-cream/60 text-cream hover:border-gold hover:text-gold;
+    }
+
+    .btn-outline-dark {
+        @apply btn border border-ink/40 text-ink hover:border-ink hover:bg-ink hover:text-cream;
+    }
+
+    .card {
+        @apply rounded-xl border border-ink/10 bg-paper p-6 shadow-sm;
+    }
+
+    .card-dark {
+        @apply rounded-xl border border-line bg-pine p-6;
+    }
+
+    .text-link {
+        @apply font-medium underline decoration-gold decoration-2 underline-offset-4 hover:text-gold-dark;
+    }
+}

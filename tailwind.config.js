@@ -1,20 +1,22 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-    content: ["./src/**/*.{js,jsx,ts,tsx}"],
+    content: ["./index.html", "./src/**/*.{js,jsx}"],
     theme: {
         extend: {
+            // Colours taken from the printed menu: dark green-black, cream
+            // paper, gold rules and brick-red headings.
             colors: {
-                primary: "#F59E0B", // yellow-500
-                secondary: "#1F2937", // gray-900
+                ink: "#111a19",
+                pine: "#1b2a29",
+                line: "#2f4442",
+                cream: "#f8f3e7",
+                paper: "#fffdf7",
+                gold: { light: "#e6c98a", DEFAULT: "#c9a24d", dark: "#8f6f24" },
+                brick: "#7b3a2b",
             },
-            animation: {
-                "fade-in": "fadeIn 0.3s ease-in",
-            },
-            keyframes: {
-                fadeIn: {
-                    "0%": { opacity: "0" },
-                    "100%": { opacity: "1" },
-                },
+            fontFamily: {
+                display: ['"Oswald Variable"', "Oswald", "Impact", "sans-serif"],
+                sans: ['"Inter Variable"', "Inter", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
             },
         },
     },

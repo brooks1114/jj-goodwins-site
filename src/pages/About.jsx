@@ -1,139 +1,100 @@
 import React from "react";
-import { Link } from "react-router-dom"; // Added for CTA Link
-import { Helmet } from "react-helmet-async";
-import { FaFacebook, FaInstagram } from "react-icons/fa";
+import { Link } from "react-router-dom";
+import Seo from "../components/Seo";
+import PageHeader from "../components/PageHeader";
+import { SocialLinks } from "../components/Footer";
+import { site, happyHour } from "../data/site";
+import { photos } from "../data/photos";
+import { PhotoCard } from "../components/Photo";
+
+const features = [
+    { title: "Every big game", text: "Sports packages including NFL football, on TVs all around the upstairs bar." },
+    { title: "Live music & karaoke", text: "Bands downstairs and karaoke every other Saturday." },
+    { title: "Trivia & music bingo", text: "Music Bingo on Wednesdays and Trivia on Thursdays." },
+    { title: "Pool, darts & jukebox", text: "Pool tables and a loaded jukebox downstairs, dartboards upstairs." },
+    { title: "Happy hour", text: `${happyHour.days}, ${happyHour.time}. ${happyHour.deals.slice(0, 2).join(" and ")}.` },
+    { title: "Family friendly", text: "A kids menu, room for big tables, and free popcorn while you wait." },
+];
 
 export default function About() {
     return (
-        <div className="pt-4 sm:pt-6 pb-8 px-4 sm:px-8 max-w-4xl mx-auto bg-gray-100 min-h-screen font-serif">
-            <Helmet>
-                <title>JJ Goodwins | About Us - Restaurant & Sports Pub in Center Barnstead, NH</title>
-                <meta
-                    name="description"
-                    content="Learn about JJ Goodwins, a family-friendly restaurant and sports pub in Center Barnstead, NH since 1995, with two bars, an outdoor patio, live music, and more."
-                />
-            </Helmet>
+        <>
+            <Seo
+                title="About JJ Goodwin's | Restaurant & Sports Pub in Center Barnstead, NH"
+                description="Learn about JJ Goodwin's, a family-friendly restaurant and sports pub in Center Barnstead, NH, revitalized in 2025 with a new bar, outdoor deck, live music, pool, darts and every big game."
+                path="/about"
+            />
 
-            {/* About Section */}
-            <section className="py-12 px-4 text-center" aria-labelledby="about-heading">
-                <h2 id="about-heading" className="text-3xl sm:text-4xl font-bold mb-6 text-gray-800">
-                    About JJ Goodwins
-                </h2>
-                <p className="text-base sm:text-lg max-w-3xl mx-auto text-justify leading-relaxed text-gray-700">
-                    JJ Goodwins has been a beloved cornerstone of Center Barnstead, NH since 1995. Housed in a charming two-story building at 769 Suncook Valley Rd, our family-friendly restaurant and sports pub offers something for everyone. Upstairs, enjoy our newly renovated bar and spacious indoor seating, perfect for large parties, or step out to the outdoor patio for a relaxing dining experience. Test your skills at our dartboards or gather with friends in a welcoming atmosphere. Downstairs, our traditional pub-style bar sets the stage for lively evenings with live music, a jukebox loaded with your favorite hits, pool tables, and complimentary popcorn to keep the good times rolling.
-                    <br />
-                    <br />
-                    At JJ Goodwins, we’re committed to keeping things fresh and exciting. Our bartenders craft unique specialty drinks weekly, and our Tuesday-through-Friday happy hour is the perfect way to unwind. Explore our weekly specials for delicious deals, and catch every big game with our sports packages, including NFL football and more. Whether you’re here for a family meal, a night out with friends, or to cheer on your team, JJ Goodwins is your go-to spot for great food, cold drinks, and unforgettable moments. Come visit us and experience the warmth and energy of our pub!
-                </p>
-                <div className="text-center mt-6">
-                    <Link
-                        to="/menu"
-                        className="inline-block px-6 py-3 bg-primary text-black font-bold rounded hover:bg-yellow-400 transition"
-                        aria-label="View our menu"
-                    >
-                        Explore Our Menu
-                    </Link>
+            <PageHeader eyebrow={`Since ${site.since}`} title="About JJ Goodwin's">
+                <p>A Center Barnstead gathering place for great food, cold drinks and good company.</p>
+            </PageHeader>
+
+            <div className="wrap grid gap-12 py-14 lg:grid-cols-5">
+                <div className="space-y-5 text-lg leading-relaxed text-ink/85 lg:col-span-3">
+                    <p>
+                        JJ Goodwin's, a beloved cornerstone of Center Barnstead, NH, was proudly revitalized in the
+                        summer of 2025 under new ownership, bringing back its iconic name and vibrant spirit. Housed in
+                        a charming two-story building at {site.address.street}, our family-friendly restaurant and
+                        sports pub offers something for everyone.
+                    </p>
+                    <p>
+                        <strong className="text-ink">Upstairs</strong> is wide open: our newly renovated bar, TVs
+                        everywhere, dartboards, and plenty of seating for large parties. It opens onto our outdoor deck for a meal
+                        in the fresh air, and it's where we host{" "}
+                        <Link to="/private-events" className="text-link">
+                            private events
+                        </Link>
+                        .
+                    </p>
+                    <p>
+                        <strong className="text-ink">Downstairs</strong> is the traditional pub: lively evenings with
+                        live music, a jukebox loaded with your favorites, pool tables, and complimentary popcorn to
+                        keep the good times rolling.
+                    </p>
+                    <p>
+                        Our bartenders mix new specialty drinks every week, the kitchen turns out pub classics made to
+                        order, and there's a special nearly every night we're open. Whether you're here for a family
+                        dinner, a night out with friends, or to cheer on your team, come visit us and experience the
+                        warmth and energy of our reimagined pub!
+                    </p>
+                    <div className="flex flex-wrap gap-3 pt-2">
+                        <Link to="/menu" className="btn-dark">
+                            See the Menu
+                        </Link>
+                        <Link to="/contact" className="btn-outline-dark">
+                            Hours & Directions
+                        </Link>
+                    </div>
                 </div>
-            </section>
 
-            {/* Hours Section */}
-            <section className="py-12 px-6 text-center" aria-labelledby="hours-heading">
-                <h2 id="hours-heading" className="text-3xl font-bold mb-4 text-gray-800">
-                    Our Hours
-                </h2>
-                <div className="mb-8 flex justify-center">
-                    <div className="bg-yellow-300 p-4 sm:p-6 rounded-lg shadow-lg w-full max-w-md">
-                        <h3 className="text-xl sm:text-2xl font-semibold mb-4 text-center text-gray-800">
-                            Hours of Operation
-                        </h3>
-                        <img
-                            src={`/assets/winter-hours.jpg`}
-                            alt="JJ Goodwins Winter Hours: Monday closed; Tuesday to Thursday 4 PM to 10 PM; Friday 4 PM to 11 PM; Saturday 11:30 AM to 11 PM; Sunday 11:30 AM to 9 PM"
-                            className="w-full h-auto object-contain rounded-lg"
-                        />
+                <div className="lg:col-span-2">
+                    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+                        <PhotoCard photo={photos.upstairsBar} shape="aspect-[3/2]" sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw" />
+                        <PhotoCard photo={photos.deck} shape="aspect-[3/2]" sizes="(min-width: 1024px) 40vw, (min-width: 640px) 50vw, 100vw" />
+                    </div>
+                    <div className="mt-6">
+                        <p className="eyebrow mb-3">Follow along</p>
+                        <SocialLinks className="text-ink" />
+                    </div>
+                </div>
+            </div>
+
+            <section className="on-dark bg-ink py-16 text-cream" aria-labelledby="features-heading">
+                <div className="wrap">
+                    <p className="eyebrow mb-3">What you'll find</p>
+                    <h2 id="features-heading" className="heading">
+                        More Than a Meal
+                    </h2>
+                    <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                        {features.map((feature) => (
+                            <div key={feature.title} className="card-dark">
+                                <h3 className="text-lg font-semibold text-gold">{feature.title}</h3>
+                                <p className="mt-2 leading-relaxed text-cream/80">{feature.text}</p>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </section>
-
-            {/* Social Media CTA */}
-            <section className="py-12 px-6 text-center" aria-labelledby="social-heading">
-                <h2 id="social-heading" className="text-3xl font-bold mb-4 text-gray-800">
-                    Connect With Us
-                </h2>
-                <div className="flex justify-center">
-                    <div className="bg-yellow-300 p-4 sm:p-6 rounded-lg shadow-lg flex flex-col items-center w-full max-w-md">
-                        <div className="flex space-x-4 mb-4">
-                            <a
-                                href="https://www.facebook.com/share/1G1XtjX3dF/?mibextid=wwXlfr"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-r from-blue-500 to-blue-700 text-white hover:from-blue-600 hover:to-blue-800 hover:scale-110 transition-all duration-300 shadow-md"
-                                aria-label="Visit JJ Goodwins on Facebook"
-                            >
-                                <FaFacebook className="w-8 h-8" />
-                            </a>
-                            <a
-                                href="https://www.instagram.com/jjgoodwinsrestaurant"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-r from-pink-500 to-purple-600 text-white hover:from-pink-600 hover:to-purple-700 hover:scale-110 transition-all duration-300 shadow-md"
-                                aria-label="Visit JJ Goodwins on Instagram"
-                            >
-                                <FaInstagram className="w-8 h-8" />
-                            </a>
-                        </div>
-                        <p className="text-base sm:text-lg text-gray-800 text-center font-medium">
-                            Stay in the loop with JJ Goodwins! Follow our{" "}
-                            <a
-                                href="https://www.facebook.com/share/1G1XtjX3dF/?mibextid=wwXlfr"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-blue-500 hover:text-blue-700 underline"
-                            >
-                                Facebook
-                            </a>{" "}
-                            and{" "}
-                            <a
-                                href="https://www.instagram.com/jjgoodwinsrestaurant"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-pink-500 hover:text-pink-700 underline"
-                            >
-                                Instagram
-                            </a>{" "}
-                            pages for the latest updates on specials, events, and more!
-                        </p>
-                    </div>
-                </div>
-            </section>
-
-            {/* Map Section */}
-            <section className="py-12 px-6 text-center" aria-labelledby="map-heading">
-                <h2 id="map-heading" className="text-3xl font-bold mb-4 text-gray-800">
-                    Find Us
-                </h2>
-                <div className="relative w-full h-0 pb-[56.25%] sm:pb-[40%] rounded shadow overflow-hidden">
-                    <iframe
-                        title="JJ Goodwins Location"
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2929.7584125898537!2d-71.2841777235556!3d43.39174747111768!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89e22e7f2a9e0bb3%3A0x80b3431825d4eaca!2s769%20Suncook%20Valley%20Rd%2C%20Center%20Barnstead%2C%20NH%2003225!5e0!3m2!1sen!2sus!4v1721419853207!5m2!1sen!2sus"
-                        className="absolute top-0 left-0 w-full h-full"
-                        allowFullScreen=""
-                        loading="lazy"
-                        referrerPolicy="no-referrer-when-downgrade"
-                    ></iframe>
-                </div>
-                <p className="mt-2 text-sm text-gray-600">
-                    Map not loading? Visit us at{" "}
-                    <a
-                        href="https://www.google.com/maps/place/769+Suncook+Valley+Rd,+Center+Barnstead,+NH+03225"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-primary hover:underline"
-                    >
-                        769 Suncook Valley Rd
-                    </a>.
-                </p>
-            </section>
-        </div>
+        </>
     );
 }

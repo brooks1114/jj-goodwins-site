@@ -13,7 +13,7 @@ import { pathToFileURL } from "node:url";
 const SITE = "https://www.jjgoodwinsrestaurant.com";
 
 // Pages visitors can reach. Keep in step with the routes in src/App.jsx.
-const pages = ["/", "/menu", "/about", "/contact", "/employment-application"];
+const pages = ["/", "/menu", "/private-events", "/about", "/contact", "/employment-application"];
 
 // Old addresses that now forward somewhere else.
 const redirects = {

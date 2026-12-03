@@ -1,98 +1,103 @@
 import React, { useState } from "react";
-import { NavLink } from "react-router-dom";
-import { FaFacebook, FaInstagram } from "react-icons/fa";
+import { Link, NavLink } from "react-router-dom";
+import { FaPhoneAlt } from "react-icons/fa";
+import { site } from "../data/site";
 
-const navLinks = [
-    { to: "/", label: "Home" },
+// The links in the top navigation bar, in order.
+export const navLinks = [
     { to: "/menu", label: "Menu" },
-    // Hidden for now (out of date); pages still exist in src/pages. Uncomment to restore.
-    // { to: "/daily-specials", label: "Daily Specials" },
-    // { to: "/happy-hour", label: "Happy Hour" },
-    { to: "/about", label: "About JJ's" },
-    // { to: "/gallery", label: "Gallery" }, // Hidden for now; page still exists.
-    { to: "/employment-application", label: "Job Application" }, // SHORTER LABEL
-    { to: "/contact", label: "Contact Us" },
+    { to: "/private-events", label: "Private Events" },
+    { to: "/about", label: "About" },
+    { to: "/employment-application", label: "Jobs" },
+    { to: "/contact", label: "Contact" },
 ];
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
 
+    const linkClass = ({ isActive }) =>
+        `font-display uppercase tracking-widest transition ${
+            isActive ? "text-gold" : "text-cream hover:text-gold"
+        }`;
+
     return (
-        <nav
-            className="bg-gray-800 text-white px-4 py-4 flex items-center justify-between relative z-50 sticky top-0"
-            role="navigation"
-            aria-label="Main navigation"
-        >
-            <div className="flex items-center w-full max-w-screen-xl mx-auto">
-                {/* Logo + Icons */}
-                <div className="flex items-center space-x-4 whitespace-nowrap">
-                    <NavLink to="/" aria-label="Go to homepage">
-                        <img
-                            src={`/assets/logo.png`}
-                            alt="JJ Goodwins Logo"
-                            width="250"
-                            height="150"
-                            className="h-24 object-contain"
-                        />
-                    </NavLink>
+        <header className="sticky top-0 z-50 border-b border-line bg-ink/95 backdrop-blur">
+            <div className="wrap flex items-center justify-between gap-4 py-3">
+                <Link to="/" aria-label={`${site.shortName} home`} onClick={() => setIsOpen(false)}>
+                    <img
+                        src="/assets/logo-badge.webp"
+                        alt={site.name}
+                        width="480"
+                        height="238"
+                        className="h-12 w-auto rounded-md bg-white p-1 sm:h-14"
+                    />
+                </Link>
 
-                    <a href="https://www.facebook.com/share/1G1XtjX3dF/?mibextid=wwXlfr" target="_blank" rel="noopener noreferrer">
-                        <FaFacebook className="w-10 h-10 text-blue-500 hover:text-blue-700 transition" />
-                    </a>
+                <nav aria-label="Main navigation" className="hidden items-center gap-7 text-sm lg:flex">
+                    {navLinks.map((link) => (
+                        <NavLink key={link.to} to={link.to} className={linkClass}>
+                            {link.label}
+                        </NavLink>
+                    ))}
+                </nav>
 
-                    <a href="https://www.instagram.com/jjgoodwinsrestaurant" target="_blank" rel="noopener noreferrer">
-                        <FaInstagram className="w-10 h-10 text-pink-500 hover:text-pink-700 transition" />
-                    </a>
-
+                <div className="flex items-center gap-4">
                     <a
-                        href="https://www.doordash.com/store/jj-goodwins-restaurant-&-sports-pub-center-barnstead-35360245/77320366/"
+                        href={site.phone.href}
+                        className="hidden items-center gap-2 font-display tracking-wider text-cream hover:text-gold sm:flex"
+                    >
+                        <FaPhoneAlt aria-hidden="true" className="h-3.5 w-3.5 text-gold" />
+                        {site.phone.display}
+                    </a>
+                    <a
+                        href={site.links.doordash}
                         target="_blank"
                         rel="noopener noreferrer"
+                        className="btn-gold hidden px-4 py-2 text-sm md:inline-flex"
                     >
-                        <img
-                            src={`/assets/Doordash.jpg`}
-                            alt="DoorDash"
-                            className="w-10 h-10 object-contain"
-                        />
+                        Order Online
                     </a>
+                    <button
+                        type="button"
+                        className="rounded-md p-2 text-cream lg:hidden"
+                        onClick={() => setIsOpen(!isOpen)}
+                        aria-label={isOpen ? "Close menu" : "Open menu"}
+                        aria-expanded={isOpen}
+                        aria-controls="mobile-nav"
+                    >
+                        <svg className="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth="2"
+                                d={isOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"}
+                            />
+                        </svg>
+                    </button>
                 </div>
+            </div>
 
-                {/* Mobile Toggle */}
-                <button
-                    className="md:hidden text-white bg-gray-800 p-2 rounded ml-auto"
-                    onClick={() => setIsOpen(!isOpen)}
-                    aria-label="Toggle navigation menu"
-                >
-                    <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth="2"
-                            d={isOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"}
-                        />
-                    </svg>
-                </button>
-
-                {/* Nav Links */}
-                <div
-                    className={`${isOpen ? "flex" : "hidden"} md:flex flex-col md:flex-row md:flex-nowrap whitespace-nowrap items-center justify-center space-y-4 md:space-y-0 md:space-x-4 text-lg font-bold absolute md:static top-24 left-0 w-full md:w-auto bg-gray-800 md:bg-transparent p-4 md:p-0 md:flex-1 transition-all`}
-                >
+            <nav
+                id="mobile-nav"
+                aria-label="Main navigation"
+                className={`${isOpen ? "block" : "hidden"} border-t border-line bg-ink lg:hidden`}
+            >
+                <div className="wrap flex flex-col py-2">
+                    <NavLink to="/" end className={(s) => `${linkClass(s)} py-3 text-lg`} onClick={() => setIsOpen(false)}>
+                        Home
+                    </NavLink>
                     {navLinks.map((link) => (
                         <NavLink
                             key={link.to}
                             to={link.to}
-                            className={({ isActive }) =>
-                                `transition ${
-                                    isActive ? "text-yellow-400 font-extrabold" : "text-white hover:text-yellow-400"
-                                }`
-                            }
+                            className={(s) => `${linkClass(s)} border-t border-line py-3 text-lg`}
                             onClick={() => setIsOpen(false)}
                         >
                             {link.label}
                         </NavLink>
                     ))}
                 </div>
-            </div>
-        </nav>
+            </nav>
+        </header>
     );
 }
