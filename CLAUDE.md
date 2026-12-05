@@ -28,21 +28,20 @@ context and lessons that aren't obvious from the code.
 - Facebook page: https://www.facebook.com/jjgoodwinsrestaurantandsportspub/
 
 ## Status (update this when it changes)
-- **2026-12-03: the redesign is NOT published yet.** `master` (= the live
-  site) still holds the pre-redesign site. All the work described below is on
-  branch `redesign` (which sits on top of `modernize-foundation`), pushed to
-  GitHub as a backup on 2026-12-03; pushing that branch publishes nothing. The bar
-  owner is reviewing a Netlify preview; the maintainer will say when to
-  publish. When that happens, replace this bullet with the publish date.
-- Check right after the first publish:
-  - `/menu`, `/about` etc. return 200 on the live site (GitHub Pages serving
-    `menu.html` at `/menu`; this worked on the Netlify preview but has not
-    been seen on GitHub Pages for this site yet), and an unknown address
-    returns the 404 page.
-  - A visit to the real domain shows up in Google Analytics → Realtime.
-    (Collection itself works: on 2026-12-03 the maintainer saw their visits
-    to the Netlify preview in Analytics.)
-- To do after that:
+- **Published 2026-12-05.** The redesign went live after the bar owner
+  approved a Netlify preview: branch `redesign` was fast-forward merged into
+  `master` (commit 106e57f). Checked on the live site that day: all six
+  pages return 200 at their extensionless addresses (`/menu` etc.), each
+  carries the Google tag, the three old addresses forward, an unknown address
+  gets the 404 page, and the sitemap, PDFs and photos load. The only browser
+  console messages come from the Facebook and Google Maps embeds.
+- Branches `redesign` and `modernize-foundation` are fully merged and can be
+  deleted; start new work on a fresh branch from `master`. Any Netlify
+  preview sites belong to the maintainer and can be deleted by them.
+- Not yet confirmed: a visit to the real domain showing in Google Analytics →
+  Realtime (only the maintainer can see it). Collection itself works: on
+  2026-12-03 they saw their visits to the Netlify preview.
+- To do:
   - Search Console: get a verification code under goodwinsjj@gmail.com,
     replace the one on Home (see "Analytics and Google"), submit
     `/sitemap.xml`.
